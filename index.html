@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tabla periódica</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚗️</text></svg>">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--mu:#667;--ac:#4f46e5;--ok:#16a34a;--ko:#dc2626;--wa:#d97706;--bd:#d9dce6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#12141c;--card:#1d212d;--tx:#eceef5;--mu:#98a0b5;--ac:#818cf8;--ok:#4ade80;--ko:#f87171;--wa:#fbbf24;--bd:#343a4d}}
+*,button,input,select{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 12px}h2{font-size:17px;margin:14px 0 6px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+button{font:inherit;border:0;border-radius:12px;padding:12px 14px;background:var(--ac);color:#fff;width:100%;margin-top:8px;cursor:pointer}
+button.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+button.dng{background:transparent;color:var(--ko);border:1px solid var(--ko)}
+button.lnk{background:transparent;color:var(--mu);border:0;font-size:13px;padding:8px}
+input,select{font:inherit;width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+.big{font-size:56px;font-weight:700;text-align:center;margin:8px 0}.mid{font-size:30px;font-weight:700;text-align:center}
+.mu{color:var(--mu);font-size:14px}.ok{color:var(--ok)}.ko{color:var(--ko)}.wa{color:var(--wa)}
+.bar{height:6px;background:var(--bd);border-radius:3px;margin-bottom:12px}.bar i{display:block;height:100%;background:var(--ac);border-radius:3px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd);font-size:14px}.row:last-child{border:0}.row>span:last-child{text-align:right}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button{margin:0;width:auto;flex:1 0 auto;padding:10px}
+.c{aspect-ratio:1;border-radius:5px;display:flex;align-items:center;justify-content:center;font-weight:700;border:1px solid var(--bd);background:var(--bg);color:var(--tx);padding:0;margin:0;width:auto;font-size:11px}
+.c.good{background:var(--ok);color:#fff;border-color:var(--ok)}.c.bad{background:var(--ko);color:#fff;border-color:var(--ko)}
+.gr{display:grid;grid-template-columns:16px repeat(18,minmax(0,1fr));gap:2px;margin:10px 0 4px}.gr b{font-size:10px;color:var(--mu);text-align:center;align-self:center}
+.gr.cp{grid-template-columns:14px repeat(2,minmax(0,1fr)) minmax(0,.55fr) repeat(6,minmax(0,1fr));gap:3px}.gr.cp .c{font-size:12px;border-radius:6px}
+#app.wide{max-width:820px}#app.wide .gr .c{font-size:13px}
+.gr .o{font-weight:400;color:var(--mu);background:transparent;font-size:10px}.gr .r{font-size:7px}.gr .t{border:2px solid var(--ac)}
+.gr .tm{background:repeating-linear-gradient(45deg,var(--bd) 0 3px,transparent 3px 7px);border:0;opacity:.8}
+details.card>summary{cursor:pointer;list-style:none}details.card>summary::-webkit-details-marker{display:none}
+details.card>summary .nm::before{content:"▸ ";color:var(--mu)}details.card[open]>summary .nm::before{content:"▾ "}
+.sp{display:flex;gap:2px;align-items:flex-end;height:22px;margin-top:6px}.sp i{width:7px;min-height:2px;background:var(--ac);border-radius:2px}.sp i.lo{background:var(--ko)}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--bd);font-size:12px;margin:2px 2px 0 0}
+.rd{padding:8px 0;border-bottom:1px solid var(--bd);font-size:14px}.rd:last-child{border:0}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.st b{display:block;font-size:22px}
+.pin{font-size:28px;letter-spacing:10px;text-align:center;font-variant-numeric:tabular-nums}
+label.mu{display:block;margin:10px 0 4px}
+.hm{display:grid;grid-template-columns:14px repeat(8,1fr);gap:3px;max-width:360px;margin:10px auto 0}.hm b{font-size:10px;color:var(--mu);text-align:center;align-self:center}
+.hc{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border:1px dashed var(--bd);color:var(--mu)}
+.hl{display:flex;align-items:center;gap:6px;justify-content:center;margin-top:8px;font-size:12px}.hl i{display:inline-block;width:90px;height:8px;border-radius:4px;background:linear-gradient(90deg,hsl(0 65% 45%),hsl(45 75% 45%),hsl(120 55% 38%))}
+a.btn{display:block;text-align:center;text-decoration:none;font:inherit;border-radius:12px;padding:12px 14px;margin-top:8px;color:var(--ac);border:1px solid var(--ac)}
+textarea{font:16px/1.4 monospace;width:100%;height:140px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);padding:8px;margin-top:8px}
+</style></head><body><div id="app"></div>
+<script src="config.js"></script>
+<script>
+'use strict';
+/* ⚙️ La dirección del servidor (Apps Script) NO se pone aquí: va en el archivo config.js */
+const SYNC_URL=(u=>/^https?:\/\/\S+$/.test(u)&&!/PEGA/i.test(u)?u:'')(String(window.SYNC_URL||'').trim());
+/* Grupos del desplegable (⚠️ deben ser los mismos que en Codigo.gs) */
+const NIVELES=['1º ESO','2º ESO','3º ESO','4º ESO','1º Bachillerato','2º Bachillerato'],LETRAS=['A','B','C'];
+const GRUPOS=NIVELES.flatMap(n=>LETRAS.map(l=>n+' '+l));
+const PARTICULAS=['de','del','la','las','los','y','e','da','do','dos','van','von'];
+
+const E=[[1,'H','Hidrógeno',1,1],[3,'Li','Litio',1,2],[11,'Na','Sodio',1,3],[19,'K','Potasio',1,4],[37,'Rb','Rubidio',1,5],[55,'Cs','Cesio',1,6],[87,'Fr','Francio',1,7],
+[4,'Be','Berilio',2,2],[12,'Mg','Magnesio',2,3],[20,'Ca','Calcio',2,4],[38,'Sr','Estroncio',2,5],[56,'Ba','Bario',2,6],[88,'Ra','Radio',2,7],
+[5,'B','Boro',13,2],[13,'Al','Aluminio',13,3],[31,'Ga','Galio',13,4],[49,'In','Indio',13,5],[81,'Tl','Talio',13,6],
+[6,'C','Carbono',14,2],[14,'Si','Silicio',14,3],[32,'Ge','Germanio',14,4],[50,'Sn','Estaño',14,5],[82,'Pb','Plomo',14,6],
+[7,'N','Nitrógeno',15,2],[15,'P','Fósforo',15,3],[33,'As','Arsénico',15,4],[51,'Sb','Antimonio',15,5],[83,'Bi','Bismuto',15,6],
+[8,'O','Oxígeno',16,2],[16,'S','Azufre',16,3],[34,'Se','Selenio',16,4],[52,'Te','Telurio',16,5],[84,'Po','Polonio',16,6],
+[9,'F','Flúor',17,2],[17,'Cl','Cloro',17,3],[35,'Br','Bromo',17,4],[53,'I','Yodo',17,5],[85,'At','Astato',17,6],
+[2,'He','Helio',18,1],[10,'Ne','Neón',18,2],[18,'Ar','Argón',18,3],[36,'Kr','Criptón',18,4],[54,'Xe','Xenón',18,5],[86,'Rn','Radón',18,6]]
+.map(a=>({s:a[1],n:a[2],g:a[3],p:a[4]}));
+const BY=Object.fromEntries(E.map(e=>[e.s,e]));
+const ALT={Kr:['Kriptón']}; // otras grafías admitidas por la RAE (⚠️ igual que en Codigo.gs)
+const MODES=['Nombre','Símbolo','Posición','Mezcla'],NQ=10,COLS=[1,2,13,14,15,16,17,18];
+const $a=document.getElementById('app');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const pc=(a,b)=>b?Math.round(100*a/b):0;
+const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
+const dec=x=>x.toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1});
+const fmtD=t=>new Date(t).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const fmtT=ms=>{const s=Math.round(ms/1000);return s<60?s+' s':Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s'};
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+const GAS=()=>!!(window.google&&google.script&&google.script.run);
+const HAS_SERVER=()=>GAS()||!!SYNC_URL;
+
+/* ---------- Estado del alumno (guardado en el dispositivo) ---------- */
+let L={g:'',name:'',pin:'',st:{},h:[],q:[]};
+try{const o=JSON.parse(localStorage.getItem('tp')||'{}');for(const k of Object.keys(L))if(o[k]!=null&&typeof o[k]===typeof L[k])L[k]=o[k]}catch(e){}
+if(!Array.isArray(L.q))L.q=[];if(!Array.isArray(L.h))L.h=[];if(!L.pin||!L.name){L.pin='';L.st={};L.h=[]}
+const persist=()=>{try{localStorage.setItem('tp',JSON.stringify(L))}catch(e){}};persist();
+const logged=()=>!!(L.pin&&L.name&&L.g);
+let view='home',Q=[],i=0,ok=0,fb=null,lastMode=3,msg='',busy=false,REG=false;
+
+function tot(st){let a=0,f=0;for(const k in st){const r=st[k];for(let m=0;m<3;m++){a+=r[m*2]||0;f+=r[m*2+1]||0}}return[a,f]}
+function rec(sym,m,good){const a=L.st[sym]||(L.st[sym]=[0,0,0,0,0,0]);a[m*2+(good?0:1)]++}
+/* Elige 10 elementos sin repetir; los que más fallas (y los que nunca has visto) salen más */
+function pick(n){const pool=E.map(e=>{const r=L.st[e.s]||[0,0,0,0,0,0],a=r[0]+r[2]+r[4],f=r[1]+r[3]+r[5];return{e,w:1+(a+f?0:1)+4*f/(a+f+1)}}),out=[];
+ while(out.length<n&&pool.length){let r=Math.random()*pool.reduce((s,x)=>s+x.w,0),k=0;for(;k<pool.length-1;k++){r-=pool[k].w;if(r<=0)break}out.push(pool.splice(k,1)[0].e)}
+ return out}
+
+/* ---------- Registro y entrada del alumno ---------- */
+function nameErr(n){const w=n.replace(/\s+/g,' ').trim().split(' ').filter(Boolean);
+ if(!w.every(x=>/^\p{L}[\p{L}'’-]*$/u.test(x)))return'El nombre solo puede llevar letras';
+ if(w.filter(x=>!PARTICULAS.includes(x.toLowerCase())).length<2)return'Escribe tu nombre y tus apellidos';return''}
+const weak=p=>/^(\d)\1{4}$/.test(p)||'0123456789'.includes(p)||'9876543210'.includes(p);
+async function slogin(){if(busy)return;
+ const g=document.getElementById('gr').value,name=document.getElementById('nm').value.trim(),pin=document.getElementById('pn').value,p2=REG?document.getElementById('pn2').value:pin;
+ const err=!g?'Elige tu grupo':!name?'Escribe tu nombre y tus apellidos':REG&&nameErr(name)?nameErr(name):!/^\d{5}$/.test(pin)?'El PIN tiene que tener 5 números':
+  REG&&weak(pin)?'Ese PIN es demasiado fácil de adivinar. Elige otro':p2!==pin?'Los dos PIN no coinciden':!HAS_SERVER()?'La app aún no está configurada: avisa a tu profesor':'';
+ if(err){msg=err;render();return}
+ busy=true;msg='';L.g=g;render();
+ try{const j=await api({action:REG?'register':'login',g,name,pin});if(j.error)throw Error(j.error);
+  // Rondas que se quedaron sin enviar porque su PIN cambió: se reenvían con el nuevo si son de este alumno
+  L.q.forEach(r=>{if(r.bad&&r.g===j.g&&norm(r.name)===norm(j.name)){r.pin=pin;r.name=j.name;delete r.bad}});
+  L.g=j.g;L.name=j.name;L.pin=pin;L.st=j.st||{};L.h=j.h||[];persist();msg=REG?'¡Usuario creado! Recuerda tu PIN.':'';REG=false;busy=false;
+  ['nm','pn','pn2'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});render();flush();return}
+ catch(e){msg=e.message}
+ busy=false;render()}
+function slogout(){L.pin='';L.name='';L.st={};L.h=[];persist();msg='';REG=false;render()}
+
+function start(m){if(!logged())return;
+ lastMode=m;Q=pick(NQ).map(e=>({e,m:m==3?Math.floor(Math.random()*3):m,v:'',ok:false,t0:0,t:0}));
+ i=0;ok=0;fb=null;msg='';view='quiz';render()}
+function answer(good,v){const q=Q[i];q.v=String(v).slice(0,30);q.ok=good;q.t=Math.min(Date.now()-q.t0,600000);fb={good,v:q.v,caseHint:false};if(good)ok++;rec(q.e.s,q.m,good);persist();return fb}
+function check(){if(fb)return;const q=Q[i],el=document.getElementById('ans');if(!el)return;const v=el.value;if(!v.trim())return;
+ if(q.m==0)answer([q.e.n,...(ALT[q.e.s]||[])].some(n=>norm(v)===norm(n)),v.trim());
+ else{const t=v.trim(),f=answer(t===q.e.s,t);if(!f.good&&t.toLowerCase()===q.e.s.toLowerCase())f.caseHint=true}
+ render()}
+function next(){fb=null;i++;
+ if(i>=Q.length){const r={id:uid(),ts:Date.now(),g:L.g,name:L.name,pin:L.pin,mode:lastMode,items:Q.map(q=>[q.e.s,q.m,q.v,q.t])};
+  L.h.push([r.ts,ok,Q.length]);L.h=L.h.slice(-30);L.q.push(r);L.q=L.q.slice(-50);persist();view='end';flush()}
+ render()}
+
+/* ---------- Comunicación con el servidor ---------- */
+function api(body){
+ if(GAS())return new Promise((res,rej)=>{const t=setTimeout(()=>rej(Error('El servidor no responde')),30000);
+  google.script.run.withSuccessHandler(r=>{clearTimeout(t);res(r||{})}).withFailureHandler(e=>{clearTimeout(t);rej(Error(navigator.onLine===false||/network|failed to fetch/i.test(e&&e.message||'')?'Sin conexión':(e&&e.message)||'Sin conexión'))}).api(body)});
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
+ return fetch(SYNC_URL,{method:'POST',body:JSON.stringify(body),signal:c.signal})
+  .then(r=>{if(!r.ok)throw Error('Error del servidor ('+r.status+')');return r.json()})
+  .catch(e=>{throw Error(e.name==='AbortError'?'El servidor no responde':(e.message||'Sin conexión'))}).finally(()=>clearTimeout(t))}
+let syncing=false,syncErr='';
+async function flush(){if(!HAS_SERVER()||syncing||!L.q.some(r=>!r.bad))return;syncing=true;render();
+ try{for(const r of L.q.slice()){if(r.bad)continue;const j=await api({action:'round',round:r});
+   if(j.ok||j.fatal)L.q=L.q.filter(x=>x!==r);else if(j.auth)r.bad=true;else throw Error(j.error||'Error');persist()}
+  syncErr=''}
+ catch(e){syncErr=navigator.onLine===false?'Sin conexión':e.message}
+ syncing=false;
+ if(L.q.some(r=>r.bad&&r.pin===L.pin&&r.g===L.g&&norm(r.name)===norm(L.name))){slogout();if(view!='quiz')view='home';msg='Tu PIN o tu nombre han cambiado. Vuelve a entrar y se enviarán tus rondas pendientes.'}
+ render()}
+function syncTxt(){if(!HAS_SERVER())return'<div class="ko">La app aún no está configurada: avisa a tu profesor.</div>';
+ if(syncing)return'<div class="mu">Enviando resultados al profesor…</div>';
+ const p=L.q.filter(r=>!r.bad).length,b=L.q.length-p;let h='';
+ if(p)h+=`<div class="wa">${p} ronda${p>1?'s':''} pendiente${p>1?'s':''} de enviar${syncErr?' ('+esc(syncErr)+')':''}.</div><button class="sec" data-a="sync">Reintentar envío</button>`;
+ if(b)h+=`<div class="wa">${b} ronda${b>1?'s':''} esperando a que vuelvas a entrar.</div>`;
+ if(!h&&L.h.length&&logged())h='<div class="ok">✓ Tu profesor ya tiene todos tus resultados.</div>';
+ return h}
+
+/* ---------- Mapa de calor: m = {símbolo:[aciertos, intentos]} ---------- */
+const hcol=r=>`hsl(${Math.round(r*120)} ${r>.4&&r<.8?75:60}% ${r>.4&&r<.8?42:40}%)`;
+function heat(m){let h='<div class="hm" role="img" aria-label="Tabla periódica coloreada según los aciertos"><span></span>'+COLS.map(g=>`<b>${g}</b>`).join('');
+ for(let p=1;p<=7;p++){h+=`<b>${p}</b>`;COLS.forEach(g=>{const e=E.find(x=>x.g==g&&x.p==p);if(!e){h+='<span></span>';return}
+  const x=m[e.s],r=x&&x[1]?x[0]/x[1]:null;
+  h+=`<div class="hc" title="${e.n}: ${x&&x[1]?x[0]+' de '+x[1]+' bien ('+pc(x[0],x[1])+'%)':'sin datos'}"${r==null?'':` style="background:${hcol(r)};color:#fff;border:0"`}>${e.s}</div>`})}
+ return h+'</div><div class="hl mu">0% <i></i> 100% · gris punteado = aún sin datos</div>'}
+const heatSt=st=>Object.fromEntries(Object.entries(st).map(([s,r])=>[s,[r[0]+r[2]+r[4],r[0]+r[1]+r[2]+r[3]+r[4]+r[5]]]));
+function heatItems(rs){const m={};rs.forEach(r=>r.items.forEach(it=>{const x=m[it[0]]||(m[it[0]]=[0,0]);x[1]++;if(it[2])x[0]++}));return m}
+
+/* ---------- Vistas del alumno ---------- */
+function homeV(){
+ const prof=`<button class="lnk" data-a="li">${tKey()?'👩‍🏫 Panel del profesor':'Acceso profesor'}</button>`;
+ if(!logged())return `<h1>⚗️ Tabla periódica</h1>
+  <div class="tabs"><button data-a="m0" class="${REG?'sec':''}">Ya tengo usuario</button><button data-a="m1" class="${REG?'':'sec'}">Soy nuevo</button></div>
+  <div class="card">${REG?'<div class="mu">Crea tu usuario una sola vez: escribe tu nombre y tus dos apellidos (si solo tienes uno, pon ese). Las próximas veces solo tendrás que poner tu grupo, tu nombre y tu PIN.</div>':''}
+  <label class="mu" for="gr">Tu grupo</label><select id="gr"><option value="">Elige tu grupo…</option>${GRUPOS.map(g=>`<option${g==L.g?' selected':''}>${g}</option>`).join('')}</select>
+  <label class="mu" for="nm">Nombre y apellidos</label><input id="nm" autocomplete="name" autocapitalize="words" maxlength="60" placeholder="Ej.: Ana García López" value="${esc(L.name)}">
+  <label class="mu" for="pn">${REG?'Elige un PIN de 5 números':'Tu PIN'}</label><input id="pn" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" placeholder="•••••">
+  ${REG?'<label class="mu" for="pn2">Repite el PIN</label><input id="pn2" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" placeholder="•••••"><div class="mu" style="margin-top:6px">No uses uno fácil (11111, 12345…) y no se lo digas a nadie. Si lo olvidas, tu profesor puede consultarlo.</div>':''}
+  <button data-a="in"${busy?' disabled':''}>${busy?'Comprobando…':REG?'Crear mi usuario':'Entrar'}</button><div class="ko" role="alert">${esc(msg)}</div>
+  ${REG?'':'<div class="mu" style="margin-top:8px">¿Has olvidado tu PIN? Pídeselo a tu profesor.</div>'}</div>
+  ${L.q.length?`<div class="card">${syncTxt()}</div>`:''}${prof}`;
+ const[a,f]=tot(L.st),h=L.h.slice(-6).map(r=>r[1]+'/'+r[2]).join(' → ');
+ return `<h1>⚗️ Tabla periódica</h1><div class="card">${msg?`<div class="ok" style="margin-bottom:6px">${esc(msg)}</div>`:''}<div style="font-size:18px">Hola, <b>${esc(L.name)}</b></div>
+ <div class="mu">${esc(L.g)}</div>
+ <div class="mu" style="margin-top:10px">Acumulado: <b class="ok">${a}</b> aciertos · <b class="ko">${f}</b> fallos${a+f?' · <b>'+pc(a,a+f)+'%</b>':''}</div>
+ ${h?`<div class="mu">Últimas rondas: ${h}</div>`:''}<div style="margin-top:8px">${syncTxt()}</div>
+ <button class="lnk" data-a="out" style="padding:6px 0 0">¿No eres ${esc(L.name.split(' ')[0])}? Cambiar de alumno</button></div>
+ <div class="card"><b>Practica</b> <span class="mu">(${NQ} preguntas · salen más los que fallas)</span>
+ <button data-a="s0">Ves el símbolo → escribe el nombre</button><button data-a="s1">Ves el nombre → escribe el símbolo</button>
+ <button data-a="s2">Colócalo en la tabla</button><button data-a="s3" class="sec">Mezcla de todo</button></div>
+ ${a+f?`<div class="card"><b>Tu tabla</b> <span class="mu">· verde = lo dominas, rojo = a repasar</span>${heat(heatSt(L.st))}</div>`:''}${prof}`}
+
+const ALL=['H '+'- '.repeat(16)+'He','Li Be '+'- '.repeat(10)+'B C N O F Ne','Na Mg '+'- '.repeat(10)+'Al Si P S Cl Ar','K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr','Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe','Cs Ba * Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn','Fr Ra ** Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'].map(r=>r.trim().split(' '));
+const FB=['La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu'.split(' '),'Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr'.split(' ')];
+const compactGrid=()=>innerWidth<540||innerHeight<520;
+function cellB(e,q){let c='c t',s='';if(fb){if(e===q.e){c+=' good';s=e.s}else if(fb.v===e.s){c+=' bad';s=e.s}}
+ return `<button class="${c}" data-g="${e.g}" data-p="${e.p}" aria-label="Grupo ${e.g}, periodo ${e.p}" ${fb?'disabled':''}>${s}</button>`}
+function gridV(q){
+ if(compactGrid()){ // Móvil en vertical: tabla compacta que cabe entera; grupos 3–12 plegados en una franja
+  const mw=innerHeight<520?`max-width:${Math.max(250,Math.round((innerHeight-150)/8*10))}px;margin:6px auto 4px`:'';
+  let h=`<div class="gr cp" style="${mw}"><span></span>`+'<b>1</b><b>2</b><b style="font-size:8px">3–12</b>'+[13,14,15,16,17,18].map(g=>`<b>${g}</b>`).join('');
+  for(let p=1;p<=7;p++){h+=`<b>${p}</b>`;[1,2,0,13,14,15,16,17,18].forEach(g=>{
+   if(!g){h+=p>=4?'<div class="c tm" aria-hidden="true"></div>':'<span></span>';return}
+   const e=E.find(x=>x.g==g&&x.p==p);h+=e?cellB(e,q):'<span></span>'})}
+  return h+'</div><div class="mu" style="margin-top:6px">Columnas = grupo · Filas = periodo · La franja rayada son los metales de transición (grupos 3 a 12).</div>'}
+ let h='<div class="gr"><span></span>'+Array.from({length:18},(_,k)=>`<b>${k+1}</b>`).join('');
+ ALL.forEach((row,r)=>{const p=r+1;h+=`<b>${p}</b>`;row.forEach((t,k)=>{const g=k+1;
+  if(t=='-'){h+='<span></span>';return}
+  const e=E.find(x=>x.g==g&&x.p==p);
+  if(!e){h+=`<div class="c o${t[0]=='*'?' r':''}" aria-hidden="true">${t=='*'?'57-71':t=='**'?'89-103':t}</div>`;return}
+  h+=cellB(e,q)})});
+ h+='<span style="grid-column:1/-1;height:6px"></span>';
+ FB.forEach((a,j)=>{h+=`<b>${'*'.repeat(j+1)}</b><span></span><span></span>`+a.map(t=>`<div class="c o" aria-hidden="true">${t}</div>`).join('')+'<span></span>'});
+ return h+'</div><div class="mu" style="margin-top:6px">Columnas = grupo · Filas = periodo · Los recuadros azules son los que se preguntan.</div>'}
+
+function quizV(){const q=Q[i],e=q.e;if(!q.t0)q.t0=Date.now();
+ let h=`<div class="mu">Pregunta ${i+1} de ${Q.length} · ${MODES[q.m]}</div><div class="bar"><i style="width:${100*i/Q.length}%"></i></div><div class="card">`;
+ if(q.m==0)h+=`<div class="mu">¿Cómo se llama?</div><div class="big">${e.s}</div>`;
+ else if(q.m==1)h+=`<div class="mu">Escribe su símbolo</div><div class="mid">${e.n}</div>`;
+ else h+=`<div class="mu">Toca su casilla en la tabla</div><div class="mid">${e.n} <span class="mu">(${e.s})</span></div>`;
+ if(q.m<2)h+=`<input id="ans" autocomplete="off" autocapitalize="${q.m?'sentences':'off'}" autocorrect="off" spellcheck="false" aria-label="Tu respuesta" ${fb?'disabled':''} value="${fb?esc(fb.v):''}">`+(fb?'':'<button data-a="c">Comprobar</button>');
+ else h+=gridV(q);
+ if(fb)h+=`<div class="mid ${fb.good?'ok':'ko'}" style="margin-top:12px" role="status">${fb.good?'¡Correcto!':'Incorrecto'}</div>`+
+  (fb.good?'':`<div style="text-align:center">${q.m==0?e.n:q.m==1?e.s:`${e.s}: grupo ${e.g}, periodo ${e.p}`}</div>`)+
+  (fb.caseHint?`<div class="wa" style="text-align:center">Ojo con las mayúsculas: se escribe <b>${e.s}</b></div>`:'')+
+  `<button data-a="n">${i+1<Q.length?'Siguiente':'Ver resultado'}</button>`;
+ return h+'</div>'}
+
+function failTxt(s,m,v){const e=BY[s];if(!e)return'';
+ return m==0?`${s} → «${esc(v)}» <span class="mu">(${e.n})</span>`:m==1?`${e.n} → «${esc(v)}» <span class="mu">(${s})</span>`:`${e.n}: tocó ${esc(v||'?')} <span class="mu">(G${e.g} P${e.p})</span>`}
+function endV(){const wr=Q.filter(q=>!q.ok),t=Q.reduce((s,q)=>s+q.t,0);
+ return `<h1>Resultado: ${ok}/${Q.length}</h1><div class="mu" style="margin:-6px 0 10px">Tiempo: ${fmtT(t)} · ${dec(t/1000/Q.length)} s por pregunta</div>
+ <div class="card">${wr.length?'<b>A repasar</b>'+wr.map(q=>`<div class="rd">${failTxt(q.e.s,q.m,q.v)}</div>`).join(''):'<b class="ok">¡Sin fallos! 🎉</b>'}
+ <div style="margin-top:10px">${syncTxt()}</div></div>
+ <button data-a="s${lastMode}">Otra ronda</button><button class="sec" data-a="h">Inicio</button>`}
+
+/* ---------- Profesor ---------- */
+let TK=null,DATA=null,ROWS={},DURL='',lastSync=0,tErr='',tBusy=false,TC='',SORT='n',OPEN=new Set(),COPY='',cMsg='';
+function tKey(){if(TK)return TK;try{TK=sessionStorage.getItem('tpK')}catch(e){}return TK}
+function loginV(){return `<h1>Acceso profesor</h1><div class="card">${HAS_SERVER()?'':'<div class="ko">Falta configurar el servidor: pega el enlace de Apps Script en el archivo config.js.</div>'}
+ <input id="pw" type="password" placeholder="Clave" autocomplete="current-password"><button data-a="lg"${busy?' disabled':''}>${busy?'Comprobando…':'Entrar'}</button><div class="ko">${esc(msg)}</div></div><button class="sec" data-a="h">← Volver</button>`}
+async function tlogin(){const pw=document.getElementById('pw').value;if(!pw||!HAS_SERVER()||busy)return;busy=true;msg='';render();
+ try{const j=await api({action:'list',key:pw,g:TC});if(j.error)throw Error(j.error);
+  TK=pw;try{sessionStorage.setItem('tpK',pw)}catch(e){}setData(j);view='teacher'}
+ catch(e){msg=e.message}busy=false;render()}
+function setData(j){DATA={students:j.students||[],groups:j.groups||[]};if(j.g){ROWS[j.g]=j.rows||[];if(!TC||!DATA.groups.includes(TC))TC=j.g}DURL=j.url||'';lastSync=Date.now();tErr=''}
+let tAgain=false;
+async function tLoad(){if(!tKey())return;if(tBusy){tAgain=true;return}tBusy=true;if(view=='teacher')render();
+ try{const j=await api({action:'list',key:TK,g:TC});if(j.error){if(/clave/i.test(j.error)){tBusy=false;tOut('La clave ha cambiado: vuelve a entrar');return}throw Error(j.error)}setData(j)}
+ catch(e){tErr=e.message}tBusy=false;if(view=='teacher')render();if(tAgain){tAgain=false;tLoad()}}
+function tOut(m){TK=null;DATA=null;ROWS={};try{sessionStorage.removeItem('tpK')}catch(e){}msg=m||'';view=m?'login':'home';render()}
+setInterval(()=>{if(view=='teacher'&&!document.hidden)tLoad()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view=='teacher'&&Date.now()-lastSync>15000)tLoad()});
+
+function sparks(sc){return '<div class="sp" aria-hidden="true">'+sc.slice(-15).map(x=>`<i class="${x<.5?'lo':''}" style="height:${Math.max(8,x*100)}%"></i>`).join('')+'</div>'}
+const nota=sc=>sc.length?Math.round(avg(sc.slice(-5))*100)/10:null;
+function tStudents(){const R=ROWS[TC]||[],by={};R.forEach(r=>(by[r.sid]=by[r.sid]||[]).push(r));
+ const roster=DATA.students.filter(s=>s.g===TC),known=new Set(roster.map(s=>s.id));
+ const mk=(s,gone)=>{const rs=(by[s.id]||[]).sort((a,b)=>a.ts-b.ts),sc=rs.map(r=>r.total?r.ok/r.total:0),l=rs[rs.length-1],its=rs.flatMap(r=>r.items);
+  const l3=avg(sc.slice(-3)),p3=sc.length>=6?avg(sc.slice(-6,-3)):null;
+  return{...s,gone,rs,sc,mean:avg(sc),nota:nota(sc),last:l,tr:p3==null?0:l3-p3,tq:its.length?avg(its.map(it=>it[4]||0)):0}};
+ const S=roster.map(s=>mk(s,false));
+ Object.keys(by).filter(id=>!known.has(id)).forEach(id=>{const rs=by[id];S.push(mk({id,g:TC,name:rs[rs.length-1].name,pin:'',alta:0},true))});
+ S.sort(SORT=='m'?(a,b)=>(a.rs.length?a.mean:-1)-(b.rs.length?b.mean:-1):SORT=='a'?(a,b)=>(b.last?b.last.ts:0)-(a.last?a.last.ts:0):(a,b)=>a.name.localeCompare(b.name,'es'));
+ return S}
+function teacherV(){
+ let h=`<h1>👩‍🏫 Panel del profesor</h1><div class="mu" style="margin-bottom:10px">${tBusy?'Actualizando…':lastSync?'Actualizado a las '+new Date(lastSync).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+' · se refresca solo cada 30 s':''}${tErr?' · <span class="ko">'+esc(tErr)+'</span>':''}</div>`;
+ if(!DATA)return h+'<div class="mu">Cargando…</div>';
+ const GS=DATA.groups;
+ if(!GS.length)return h+'<div class="card mu">Aún no se ha registrado ningún alumno. En cuanto alguien cree su usuario, aparecerá aquí.</div>'+tFoot();
+ h+=`<select id="tg" aria-label="Grupo" style="font-weight:700;margin-bottom:12px">${GS.map(g=>{const n=DATA.students.filter(s=>s.g==g).length;return`<option value="${esc(g)}"${g==TC?' selected':''}>${esc(g)} (${n} alumno${n==1?'':'s'})</option>`}).join('')}</select>`;
+ if(!ROWS[TC])return h+'<div class="mu">Cargando el grupo…</div>'+tFoot();
+ const R=ROWS[TC],S=tStudents(),act=S.filter(s=>s.rs.length),its=R.flatMap(r=>r.items);
+ const fe=heatItems(R),top=Object.entries(fe).filter(x=>x[1][1]-x[1][0]).sort((a,b)=>(b[1][1]-b[1][0])/(b[1][1]+1)-(a[1][1]-a[1][0])/(a[1][1]+1)).slice(0,8);
+ const wk=act.filter(s=>Date.now()-s.last.ts<7*864e5).length;
+ h+=`<div class="card"><div class="st"><div><b>${act.length}/${S.length}</b><span class="mu">han practicado</span></div><div><b>${act.length?dec(avg(act.map(s=>s.nota))):'–'}</b><span class="mu">nota media</span></div><div><b>${R.length}</b><span class="mu">rondas</span></div></div>
+  <div class="mu" style="margin-top:8px">${wk} activos en los últimos 7 días${its.length?' · '+dec(avg(its.map(it=>it[4]||0))/1000)+' s por pregunta de media':''}</div>
+  ${R.length?'<h2>Mapa del grupo</h2>'+heat(fe):''}
+  ${top.length?'<h2>Lo que más falla el grupo</h2>'+top.map(([s,x])=>`<span class="tag">${esc(s)} · falla ${x[1]-x[0]} de ${x[1]}</span>`).join(''):''}
+  <button class="sec" data-a="cn">Copiar notas de ${esc(TC)}</button><div class="ok">${esc(cMsg)}</div>${COPY?`<textarea id="ct" readonly>${esc(COPY)}</textarea><div class="mu">Selecciona y copia (Ctrl+C). Se pega bien en una hoja de cálculo.</div>`:''}</div>
+  <select id="so" aria-label="Ordenar"><option value="n"${SORT=='n'?' selected':''}>Ordenar por nombre</option><option value="m"${SORT=='m'?' selected':''}>Primero los que necesitan ayuda</option><option value="a"${SORT=='a'?' selected':''}>Actividad más reciente</option></select><div style="height:12px"></div>`;
+ S.forEach(s=>{const key=TC+'|'+s.id,has=s.rs.length;
+  const pm=[0,1,2].map(m=>{let a=0,t=0;s.rs.forEach(r=>r.items.forEach(it=>{if(it[1]==m){t++;if(it[2])a++}}));return t?pc(a,t)+'%':'–'});
+  const ff={};s.rs.forEach(r=>r.items.forEach(it=>{if(!it[2])ff[it[0]]=(ff[it[0]]||0)+1}));
+  const w=Object.entries(ff).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([q,n])=>`<span class="tag">${esc(q)} ×${n}</span>`).join('')||'–';
+  const tr=s.tr>.05?' <span class="ok">▲</span>':s.tr<-.05?' <span class="ko">▼</span>':'';
+  h+=`<details class="card" data-k="${esc(key)}"${OPEN.has(key)?' open':''}><summary><b class="nm">${esc(s.name)}</b>${tr}${s.gone?' <span class="mu">(ya no está en este grupo)</span>':''}
+   <div class="mu">${has?`Nota <b>${dec(s.nota)}</b> · ${s.rs.length} ronda${s.rs.length>1?'s':''} · última ${s.last.ok}/${s.last.total} (${fmtD(s.last.ts)})`:'<span class="wa">Aún no ha practicado</span>'}</div>${has?sparks(s.sc):''}</summary>
+   <div class="row" style="margin-top:8px"><span>PIN</span><b>${esc(s.pin||'–')}</b></div>
+   ${s.alta?`<div class="row"><span>Se registró</span><span>${new Date(s.alta).toLocaleDateString('es-ES')}</span></div>`:''}
+   ${has?`<div class="row"><span>Nota (media de las últimas 5 rondas)</span><b>${dec(s.nota)}</b></div>
+   <div class="row"><span>Media de todas sus rondas</span><span>${pc(s.mean,1)}%</span></div>
+   <div class="row"><span>Tiempo medio por pregunta</span><span>${dec(s.tq/1000)} s</span></div>
+   <div class="row"><span>Nombres · Símbolos · Posición</span><span>${pm.join(' · ')}</span></div>
+   <div class="row"><span>Más falladas</span><span>${w}</span></div>
+   <h2>Su tabla</h2>${heat(heatItems(s.rs))}
+   <h2>Rondas</h2>${s.rs.slice().reverse().map(r=>{const bad=r.items.filter(it=>!it[2]),tt=r.items.reduce((a,it)=>a+(it[4]||0),0),fast=r.items.length&&tt/r.items.length<1500;
+    return `<div class="rd"><div class="row" style="border:0;padding:0"><span>${fmtD(r.ts)} · ${MODES[r.mode]||'?'} · ${fmtT(tt)}${fast?' <span class="wa" title="Menos de 1,5 s por pregunta">⚡ muy rápido</span>':''}</span><b class="${r.ok/r.total>=.5?'ok':'ko'}">${r.ok}/${r.total}</b></div>
+    ${bad.length?'<div class="mu">'+bad.map(it=>failTxt(it[0],it[1],it[3])).join('<br>')+'</div>':'<div class="mu">Sin fallos</div>'}</div>`}).join('')}`:''}
+   </details>`});
+ return h+tFoot()}
+function tFoot(){return `<button class="sec" data-a="tr">Actualizar ahora</button>${DURL?`<a class="btn" href="${esc(DURL)}" target="_blank" rel="noopener">Abrir la hoja de cálculo</a>`:''}<button class="sec" data-a="h">← Volver</button><button class="lnk" data-a="lo">Cerrar sesión de profesor</button>`}
+async function copyNotes(){const S=tStudents().slice().sort((a,b)=>a.name.localeCompare(b.name,'es'));
+ const txt='Alumno\tNota\tRondas\n'+S.map(s=>`${s.name}\t${s.nota==null?'':dec(s.nota)}\t${s.rs.length}`).join('\n');
+ try{await navigator.clipboard.writeText(txt);cMsg='Notas copiadas ✓ Pégalas en una hoja de cálculo.';COPY=''}catch(e){COPY=txt;cMsg=''}
+ render();const t=document.getElementById('ct');if(t){t.focus();t.select()}}
+
+/* ---------- Render y eventos ---------- */
+const KEEP=['gr','nm','pn','pn2','pw'];
+function render(){
+ const ae=document.activeElement,fid=ae&&ae.id,vals={};
+ KEEP.forEach(id=>{const el=document.getElementById(id);if(el)vals[id]=el.value});
+ $a.classList.toggle('wide',view=='quiz'&&!!Q[i]&&Q[i].m==2&&!compactGrid());
+ $a.innerHTML={home:homeV,quiz:quizV,end:endV,teacher:teacherV,login:loginV}[view]();
+ // Botón «Atrás» del móvil/navegador: vuelve al inicio de la app en vez de salir de ella
+ try{if(view!='home'&&!(history.state&&history.state.tp))history.pushState({tp:1},'')}catch(e){}
+ for(const id in vals){const el=document.getElementById(id);if(el&&(id!='gr'||vals[id]))el.value=vals[id]}
+ if(fid&&KEEP.includes(fid)){const el=document.getElementById(fid);if(el&&!el.disabled)el.focus()}
+ if(view=='quiz'){const a=document.getElementById('ans');if(a&&!fb)a.focus();else if(fb){const n=document.querySelector('[data-a=n]');if(n)n.focus({preventScroll:true})}}}
+$a.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.a;
+ if(b.dataset.g){if(fb)return;const g=+b.dataset.g,p=+b.dataset.p,e=E.find(x=>x.g==g&&x.p==p);answer(e===Q[i].e,e.s);render();return}
+ if(!a)return;
+ if(/^s[0-3]$/.test(a))start(+a[1]);else if(a=='c')check();else if(a=='n')next();
+ else if(a=='in')slogin();else if(a=='out')slogout();
+ else if(a=='m0'||a=='m1'){REG=a=='m1';msg='';render()}
+ else if(a=='h'){msg='';view='home';render()}
+ else if(a=='sync'){syncErr='';flush()}
+ else if(a=='li'){msg='';if(tKey()){view='teacher';render();tLoad()}else{view='login';render()}}
+ else if(a=='lg')tlogin();
+ else if(a=='lo')tOut();
+ else if(a=='tr')tLoad();
+ else if(a=='cn')copyNotes()});
+$a.addEventListener('toggle',ev=>{const d=ev.target;if(d.tagName!='DETAILS'||!d.dataset.k)return;d.open?OPEN.add(d.dataset.k):OPEN.delete(d.dataset.k)},true);
+$a.addEventListener('change',ev=>{if(ev.target.id=='so'){SORT=ev.target.value;render()}else if(ev.target.id=='tg'){TC=ev.target.value;COPY='';cMsg='';render();scrollTo(0,0);tLoad()}});
+$a.addEventListener('input',ev=>{const t=ev.target;if(t.id=='pn'||t.id=='pn2'){const v=t.value.replace(/\D/g,'').slice(0,5);if(v!==t.value)t.value=v}});
+$a.addEventListener('keydown',ev=>{if(ev.key!='Enter')return;const t=ev.target;
+ if(t.id=='ans'){ev.preventDefault();check()}else if(t.id=='pw'){ev.preventDefault();tlogin()}else if(['pn','pn2','nm'].includes(t.id)){ev.preventDefault();slogin()}
+ else if(view=='quiz'&&fb&&t.tagName!='BUTTON'){ev.preventDefault();next()}});
+window.addEventListener('online',flush);
+window.addEventListener('popstate',()=>{if(view!='home'){fb=null;msg='';view='home';render()}});
+let rT;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(view!='quiz')return;const a=document.getElementById('ans'),v=a&&!fb?a.value:null;render();const b=document.getElementById('ans');if(b&&v!=null)b.value=v},150)});
+render();flush();
+</script></body></html>
